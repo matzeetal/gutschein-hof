@@ -1,0 +1,214 @@
+/* Gutschein-App – Aussehen. Große Knöpfe, ruhige Farben aus dem Hoflogo. */
+:root {
+  --bg: #f1f1ee;
+  --karte: #ffffff;
+  --text: #1f2638;
+  --text2: #5a6270;
+  --linie: #d8d6cf;
+  --feld: #f8f8f5;
+  --kopf: #013088;
+  --kopf-text: #ffffff;
+  --akzent: #013088;
+  --akzent-text: #ffffff;
+  --akzent-hell: #e7ecf7;
+  --sand: #bfab85;
+  --sand-hell: #f4efe4;
+  --gut: #157f3b;
+  --gut-hell: #e3f5e9;
+  --gefahr: #b42318;
+  --fokus: #2563eb;
+  --radius: 14px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141c;
+    --karte: #182130;
+    --text: #f1f5f9;
+    --text2: #a3afbb;
+    --linie: #2e3b49;
+    --feld: #111a26;
+    --kopf: #0a1a3f;
+    --akzent: #4f7ad8;
+    --akzent-text: #ffffff;
+    --akzent-hell: #1a2742;
+    --sand-hell: #2a2618;
+    --gut: #4ade80;
+    --gut-hell: #12301d;
+    --gefahr: #f87171;
+    --fokus: #60a5fa;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html.gesperrt, html.gesperrt body { overflow: hidden; }
+body {
+  margin: 0;
+  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Kopfzeile */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--kopf); color: var(--kopf-text);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.topbar h1 { font-size: 19px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#untertitel { font-size: 15px; opacity: .85; white-space: nowrap; }
+
+main { padding: 12px 12px 24px; max-width: 720px; margin: 0 auto; }
+
+/* Karten */
+.karte {
+  background: var(--karte); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.07);
+}
+.karte h2 { font-size: 18px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.karte h2 small { font-weight: 500; color: var(--text2); font-size: 14px; }
+.hinweis { color: var(--text2); font-size: 14px; margin: 6px 0; }
+.hinweis .warn { color: var(--gefahr); font-weight: 600; }
+.leer { color: var(--text2); text-align: center; padding: 16px 8px; }
+.fuss { text-align: center; color: var(--text2); font-size: 13px; }
+
+/* Eingabefelder */
+label { display: block; font-size: 14px; color: var(--text2); margin: 8px 0; }
+input, textarea, select {
+  display: block; width: 100%; margin-top: 4px;
+  font: inherit; font-size: 17px; color: var(--text);
+  background: var(--feld); border: 1px solid var(--linie); border-radius: 10px;
+  padding: 10px 12px; min-height: 46px;
+}
+textarea { resize: vertical; line-height: 1.35; }
+input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+input::-webkit-date-and-time-value { text-align: left; }
+input:focus, textarea:focus { outline: 2px solid var(--fokus); outline-offset: 0; border-color: transparent; }
+.raster2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.raster2 > label { min-width: 0; }
+
+/* Knöpfe */
+button, .knopf {
+  font: inherit; font-size: 16px; color: var(--text); text-decoration: none; text-align: center;
+  background: var(--feld); border: 1px solid var(--linie); border-radius: 12px;
+  padding: 11px 14px; min-height: 48px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  touch-action: manipulation;
+}
+button:active, .knopf:active { transform: scale(.98); }
+button:disabled { opacity: .45; }
+button.primaer, .knopf.primaer { background: var(--akzent); color: var(--akzent-text); border-color: transparent; font-weight: 700; }
+button.gefahr { color: var(--gefahr); }
+button.leise { background: transparent; border-color: transparent; }
+button.breit { width: 100%; margin-top: 8px; }
+.knopfreihe { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.knopfreihe > * { flex: 1 1 auto; }
+.knopfreihe.senkrecht { flex-direction: column; }
+
+.riesig {
+  display: flex; flex-direction: column; width: 100%;
+  min-height: 104px; padding: 14px;
+  font-size: 24px; font-weight: 800; line-height: 1.15;
+  background: var(--akzent); color: var(--akzent-text);
+  border: none; border-radius: 18px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.2);
+}
+.riesig small { display: block; font-size: 14px; font-weight: 500; margin-top: 6px; opacity: .8; }
+
+/* Auswahl-Knöpfe (Leistung, Gültigkeit, Kürzel) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.chips button { flex: 1 1 auto; min-height: 42px; padding: 8px 12px; font-size: 15px; border-radius: 999px; }
+.chips button.aktiv { background: var(--akzent); color: var(--akzent-text); border-color: transparent; font-weight: 700; }
+
+/* Vorschau des Gutscheins */
+.vorschau { background: #fff; border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.vorschau svg { display: block; width: 100%; height: auto; }
+.gutschein .bask, .gutschein .bask-i { font-family: Baskerville, "Libre Baskerville", Georgia, "Times New Roman", serif; }
+.gutschein .bask-i { font-style: italic; }
+.gutschein .avenir, .gutschein .avenir-med { font-family: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.gutschein .avenir-med { font-weight: 500; }
+.gutschein .feld { font-family: "Times New Roman", Times, serif; font-style: italic; }
+.gutschein .helv { font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; }
+
+/* Hinweis: auf den Home-Bildschirm legen */
+.install-hinweis { border: 2px dashed var(--sand); }
+.install-hinweis ol { margin: 0; padding-left: 22px; }
+.install-hinweis li { margin: 8px 0; }
+.install-hinweis small { color: var(--text2); font-size: 14px; }
+.install-hinweis button { margin-top: 4px; padding-left: 0; color: var(--text2); font-size: 15px; }
+
+/* Banner */
+.banner { background: var(--sand-hell); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
+.banner span { flex: 1 1 180px; }
+
+details { margin-top: 8px; font-size: 15px; color: var(--text2); }
+details summary { cursor: pointer; color: var(--fokus); padding: 6px 0; }
+
+/* Liste */
+.liste { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.eintrag { flex-direction: column; align-items: stretch; text-align: left; background: var(--karte); gap: 2px; padding: 12px 14px; }
+.eintrag.erledigt { opacity: .7; }
+.e-oben { display: flex; justify-content: space-between; gap: 8px; }
+.e-oben span { color: var(--text2); font-size: 14px; }
+.eintrag.erledigt .e-oben span { color: var(--gut); font-weight: 600; }
+.e-mitte { font-size: 16px; }
+.e-unten { font-size: 14px; color: var(--text2); }
+
+/* Details eines Gutscheins */
+.detail { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; margin: 8px 0 12px; }
+.detail b { color: var(--text2); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+.detail span { white-space: pre-wrap; }
+
+/* Reiter unten */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--karte); border-top: 1px solid var(--linie);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button {
+  border: 0; border-radius: 0; background: transparent; min-height: 60px;
+  font-size: 12px; flex-direction: column; gap: 2px; color: var(--text2);
+}
+.tabbar button[aria-current="page"] { color: var(--text); font-weight: 700; }
+.tabbar button[aria-current="page"] svg { color: var(--akzent); }
+.tabbar svg { width: 25px; height: 25px; }
+
+/* Meldungen, Fenster, Laden */
+#toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 40;
+  background: #1f2638; color: #fff; padding: 11px 16px; border-radius: 12px;
+  font-size: 15px; max-width: calc(100% - 32px); box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+#overlay, #laden {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(10, 15, 20, .62);
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);
+}
+#overlay[hidden], #laden[hidden], #toast[hidden] { display: none; }
+.ov-box {
+  background: var(--karte); color: var(--text); border-radius: 18px; padding: 16px;
+  width: 100%; max-width: 560px; max-height: 100%; overflow: auto;
+}
+.ov-box h2 { margin: 0 0 6px; font-size: 19px; }
+.laden-box { background: var(--karte); color: var(--text); padding: 18px 22px; border-radius: 14px; display: flex; align-items: center; gap: 12px; }
+.kreisel { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--linie); border-top-color: var(--akzent); animation: dreh .8s linear infinite; }
+@keyframes dreh { to { transform: rotate(360deg); } }
+
+/* Drucken: nur der Gutschein, A5 quer, randlos */
+#druck { display: none; }
+@media print {
+  @page { size: A5 landscape; margin: 0; }
+  html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  body > *:not(#druck) { display: none !important; }
+  #druck { display: block !important; width: 210mm; height: 148mm; overflow: hidden; }
+  #druck svg { display: block; width: 210mm; height: 148mm; }
+}

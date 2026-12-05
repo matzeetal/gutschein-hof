@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#013088">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gutschein">
+  <meta name="format-detection" content="telephone=no">
+  <title>Gutschein – Hestur og Maður</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css?v=1.0">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="titel">Gutschein</h1>
+    <span id="untertitel"></span>
+  </header>
+
+  <main id="ansicht" aria-live="polite">
+    <p class="leer">Wird geladen …</p>
+  </main>
+
+  <nav class="tabbar" aria-label="Bereiche">
+    <button type="button" data-tab="neu" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM4 11h16M9 7v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3v2M12 19v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Neu
+    </button>
+    <button type="button" data-tab="liste">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Alle
+    </button>
+    <button type="button" data-tab="einstellungen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M16 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Einstellungen
+    </button>
+  </nav>
+
+  <!-- Druckfassung: nur beim Drucken sichtbar (A5 quer) -->
+  <div id="druck" aria-hidden="true"></div>
+
+  <div id="toast" role="status" hidden></div>
+  <div id="overlay" hidden></div>
+  <div id="laden" hidden><div class="laden-box"><span class="kreisel"></span><span id="laden-text">Bitte warten …</span></div></div>
+
+  <!-- Unsichtbares Auswahlfeld für Hofdaten und Sicherung -->
+  <input type="file" id="datei-eingabe" accept=".json,application/json,text/plain" hidden>
+
+  <script>
+    // Notbremse: Ist die App nach 12 Sekunden nicht gestartet, „Neu laden“ anbieten.
+    setTimeout(function () {
+      var a = document.getElementById('ansicht');
+      if (window.appGestartet || !a || !/Wird geladen/.test(a.textContent)) return;
+      a.innerHTML = '<section class="karte"><h2>Die App startet nicht</h2><p class="hinweis">Bitte einmal neu laden. Hilft das nicht, gib Claude Bescheid.</p><button class="riesig" onclick="location.reload()">Neu laden</button></section>';
+    }, 12000);
+  </script>
+  <!-- vorbelegung.js (Hofkontakt) gibt es nur auf dem Mac; app.js lädt sie, falls vorhanden. -->
+  <script src="pdf.js?v=1.0"></script>
+  <script src="app.js?v=1.0"></script>
+</body>
+</html>
