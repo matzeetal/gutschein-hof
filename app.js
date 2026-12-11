@@ -274,7 +274,7 @@ function htmlFormular(e) {
 }
 function htmlVorschau() {
   return `<section class="karte">
-    <h2>Vorschau <small>A5 quer</small></h2>
+    <h2>Vorschau <small>A4 quer</small></h2>
     <div class="vorschau" id="vorschau"></div>
     <p class="hinweis" id="passt-info"></p>
   </section>`;

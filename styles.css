@@ -203,12 +203,12 @@ details summary { cursor: pointer; color: var(--fokus); padding: 6px 0; }
 .kreisel { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--linie); border-top-color: var(--akzent); animation: dreh .8s linear infinite; }
 @keyframes dreh { to { transform: rotate(360deg); } }
 
-/* Drucken: nur der Gutschein, A5 quer, randlos */
+/* Drucken: nur der Gutschein, A4 quer, randlos (A5-Layout vergrößert, senkrecht zentriert) */
 #druck { display: none; }
 @media print {
-  @page { size: A5 landscape; margin: 0; }
+  @page { size: A4 landscape; margin: 0; }
   html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
   body > *:not(#druck) { display: none !important; }
-  #druck { display: block !important; width: 210mm; height: 148mm; overflow: hidden; }
-  #druck svg { display: block; width: 210mm; height: 148mm; }
+  #druck { display: flex !important; align-items: center; width: 297mm; height: 209mm; overflow: hidden; }
+  #druck svg { display: block; width: 297mm; height: 209.31mm; }
 }
